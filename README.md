@@ -23,3 +23,7 @@ The ASP.NET Core server authenticates randomly issued guest tokens, saves player
 ## Prototype limitations and production checklist
 
 The current multiplayer slice synchronizes player avatars and cloud collection profiles; animal encounters are still resolved by each client. Guest tokens are stored in Unity `PlayerPrefs`, and the Docker stack uses an unauthenticated local MongoDB instance and plain HTTP. Before a public release, add secure platform credential storage, TLS/WSS, authenticated and authorized database access, server-authoritative encounter/progression rules, and backups/monitoring. The WebSocket client targets native Unity platforms, not WebGL.
+
+## License
+
+Animal Quest is proprietary software, copyright © 2026 Ricardo Pentz. Use, modification, distribution, and commercial use require a separate written license agreement. See [LICENSE](LICENSE).
