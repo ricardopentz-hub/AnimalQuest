@@ -1,0 +1,27 @@
+services:
+  mongo:
+    image: mongo:8.0
+    restart: unless-stopped
+    volumes:
+      - animalquest-mongo:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    build:
+      context: ./Server/AnimalQuest.Server
+    environment:
+      ASPNETCORE_URLS: http://+:5000
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DATABASE: AnimalQuest
+    ports:
+      - "5000:5000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  animalquest-mongo:
